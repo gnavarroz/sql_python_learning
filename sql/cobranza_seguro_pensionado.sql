@@ -2,13 +2,13 @@
 Consulta: Cobranza Seguro Pensionado
 Autor: Gustavo Navarro
 Descripción: Generar la cobranza preliminar y definitiva del producto Seguro Pensionado
-Última actualización: 2026-11-24
+Última actualización: 2026-12-01
 */
 
 DECLARE fecha_cobranza DATE;
 DECLARE skey_cobranza STRING;
-SET fecha_cobranza = '2026-10-31';
-SET skey_cobranza = 'T2026110311503691972';
+SET fecha_cobranza = '2026-11-30';
+SET skey_cobranza = 'T2026120109162591972';
 
 WITH PRIMA_PACTADA AS (
   SELECT
@@ -63,7 +63,7 @@ SELECT
   EXTRACT(DAY FROM tmp.dlimit_date) AS DIA_COBRO,
   tmp.skey AS SKEY,
   tmp.namount AS PRIMA_PESOS,
-  tmp.npremium AS PRIMA_UF,
+  REPLACE(CAST(tmp.npremium AS STRING),'.',',') AS PRIMA_UF,
   (pp.PRIMA_ANUAL)/12 AS PRIMA_PACTADA,
   TRUNC(tmp.npremium - (pp.PRIMA_ANUAL)/12) AS DIFERENCIA
 
@@ -113,4 +113,3 @@ WHERE tmp.scertype = '2'
   AND tmp.nproduct = 69
   AND tmp.skey = skey_cobranza
   AND tmp.dcollec_date = fecha_cobranza
-
